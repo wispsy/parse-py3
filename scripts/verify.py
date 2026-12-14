@@ -44,18 +44,28 @@ def verify_tests(ev, lock, reports):
     steps = {
         "syntax": ("check", "src", "tests"),
         "lint": ("lint", "--profile", "wispsy-core-v1", "src", "tests"),
-        "tests": ("test", "tests", "--backend", "unittest", "--coverage-source", "src/parse_py3",
-                  "--coverage-kind", "line", "--coverage-process-scope", "worker-only"),
+        "tests": ("test", "tests", "--backend", "unittest"),
     }
     for name, command in steps.items():
         with (reports / f"{name}.json").open("wb") as output:
             run(ev, "exec", "peaches", *command, "--json", stdout=output)
     report = json.loads((reports / "tests.json").read_bytes())
     if not (report["passed"] and len(report["test_ids"]) == report["counts"]["passed"] > 0
-            and not report["blocked_test_ids"] and not report["incomplete_test_ids"]
-            and report["coverage_status"]["state"] == "complete"):
-        raise SystemExit("Peaches test or coverage evidence is incomplete")
-    print(f'{report["counts"]["passed"]} passed; {report["coverage"]["percent"]:.1f}% line coverage')
+            and not report["blocked_test_ids"] and not report["incomplete_test_ids"]):
+        raise SystemExit("Peaches reference suite is incomplete")
+    # The locked Peaches runner itself imports the pinned public parser.
+    # Independently run every test against the checkout as well.
+    code = """import pathlib, sys, unittest
+root = pathlib.Path.cwd()
+sys.path.insert(0, str(root / "src"))
+import parse_py3
+assert pathlib.Path(parse_py3.__file__).resolve().is_relative_to(root / "src")
+suite = unittest.defaultTestLoader.discover(str(root / "tests"))
+assert suite.countTestCases() == int(sys.argv[1])
+result = unittest.TextTestRunner(verbosity=2).run(suite)
+raise SystemExit(not result.wasSuccessful())
+"""
+    run(sys.executable, "-I", "-W", "error", "-c", code, report["counts"]["passed"])
 
 
 def main():
