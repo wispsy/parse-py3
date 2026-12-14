@@ -1,7 +1,32 @@
-# parse-py3
+<table>
+  <tr>
+    <td valign="middle">
+      <img src="docs/assets/parse-py3-avatar.png" width="75" alt="parse-py3 mark" />
+    </td>
+    <td valign="middle">
+      <h1>parse-py3</h1>
+      <a href="docs/native-toolchain.md"><img src="https://img.shields.io/badge/CI%20%F0%9F%8D%91-manual-lightgrey" alt="CI 🍑: manual" /></a>
+      <a href="https://pypi.org/project/parse-py3/"><img src="https://img.shields.io/pypi/v/parse-py3" alt="PyPI version" /></a>
+      <a href="#quickstart"><img src="https://img.shields.io/badge/Python-3.12%2B-blue" alt="Python 3.12+" /></a>
+    </td>
+  </tr>
+</table>
 
 Native Python source analysis with typed tokens, ASTs, diagnostics, and import
 sites. Requires Python 3.12 or newer and uses only the standard library.
+
+## Quickstart
+
+```sh
+python -m pip install parse-py3
+```
+
+Or from an existing evok project:
+
+```sh
+ev add parse-py3
+ev install
+```
 
     from parse_py3 import absolute_module, parse
 
