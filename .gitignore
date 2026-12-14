@@ -3,3 +3,6 @@ __pycache__/
 .venv/
 dist/
 .ruff_cache/
+
+.pilot-reports/
+evok.lock

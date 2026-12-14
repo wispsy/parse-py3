@@ -2,7 +2,9 @@
 name = "parse-py3"
 version = "0.1.0"
 description = "Typed tokens, syntax trees, and import sites for Python source"
-readme = "README.md"
+readme = "README-pypi.md"
+keywords = ["python", "parser", "ast", "tokenizer", "static-analysis", "imports"]
+classifiers = ["Programming Language :: Python :: 3.12", "Typing :: Typed"]
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.12"
@@ -14,8 +16,11 @@ Issues = "https://github.com/wispsy/parse-py3/issues"
 Project = "https://github.com/orgs/wispsy/projects/23"
 
 [build-system]
-requires = ["uv_build>=0.13.6,<0.14.0"]
-build-backend = "uv_build"
+requires = ["evok-build==0.1.1"]
+build-backend = "evok_build.backend"
 
-[tool.uv.build-backend]
-source-include = ["tests/*.py"]
+[tool.evok-build]
+source-include = ["tests/*.py", "README.md"]
+
+[dependency-groups]
+native = ["peaches==0.7.0"]
