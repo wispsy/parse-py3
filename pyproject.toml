@@ -1,8 +1,8 @@
 [project]
 name = "parse-py3"
-version = "0.1.0"
+version = "0.1.1"
 description = "Typed tokens, syntax trees, and import sites for Python source"
-readme = "README-pypi.md"
+readme = "README.md"
 keywords = ["python", "parser", "ast", "tokenizer", "static-analysis", "imports"]
 classifiers = ["Programming Language :: Python :: 3.12", "Typing :: Typed"]
 license = "MIT"
